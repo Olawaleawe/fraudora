@@ -1,0 +1,76 @@
+---
+title: "Getting started with fraudora"
+author: "Olawale Awe and Victor Ikumawoyi"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with fraudora}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 4)
+library(fraudora)
+```
+
+## What fraudora does
+
+`fraudora` follows a merchant from onboarding to live trading.
+
+1. **Onboarding.** A transparent, weighted rule policy turns KYB facts into a score and a tier.
+2. **Deviation.** Each transaction is compared with the card's own past behaviour.
+3. **Drift.** Merchant-level behaviour is tracked against the portfolio.
+4. **Lifecycle.** Compliance, chargeback risk and drift combine into one action per merchant.
+
+All data in this package is synthetic.
+
+## Simulated data
+
+```{r data}
+d <- fraudora_example(n_cards = 80)
+d
+```
+
+## Onboarding
+
+```{r onb}
+ob <- score_onboarding(d$merchants)
+table(ob$tier)
+explain_onboarding(ob, ob$merchant_id[which.max(ob$score)])
+```
+
+## Deviation from established patterns
+
+Scores use only a card's earlier transactions, so they can be computed live.
+
+```{r dev}
+tx <- d$transactions
+s <- score_deviation(tx)
+plot_deviation_bands(s, tx$is_fraud)
+roc_auc(s, tx$is_fraud)
+```
+
+## The whole lifecycle
+
+```{r life}
+lc <- merchant_lifecycle(d)
+lc
+plot_actions(lc)
+```
+
+## What the bundled data shows
+
+On the 60,000 bundled transactions the deviation score reaches AUC 0.793. The onboarding score has AUC near 0.5 against card fraud, but onboarding facts do predict high chargeback ratios (AUC about 0.8). The simulator was built that way: onboarding data tells you about compliance and chargebacks, behaviour after approval tells you about card fraud.
+
+```{r real, eval = FALSE}
+full <- as_fraudora_data(fraud_transactions, merchants_kyb)
+merchant_lifecycle(full)
+```
+
+## Does a signal improve a fraud model?
+
+`integration_test()` compares models under merchant-grouped cross-validation.
+
+```{r integ, eval = FALSE}
+integration_test(full, with = c("deviation", "chargeback", "kyb", "policy"))
+```

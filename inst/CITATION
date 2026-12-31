@@ -1,0 +1,5 @@
+bibentry("Manual",
+  title = "fraudora: Transaction Risk Intelligence for Payments and Merchant Onboarding",
+  author = c(person("Olawale", "Awe"), person("Victor", "Ikumawoyi")),
+  year = "2026", note = "R package version 0.1.0",
+  url = "https://github.com/Olawaleawe/fraudora")
