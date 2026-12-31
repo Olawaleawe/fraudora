@@ -43,4 +43,4 @@ score_deviation(sim$transactions)
 
 The data is simulated. In it, onboarding facts do not predict card fraud (AUC about 0.5) but do predict chargebacks (AUC about 0.8). Real portfolios may differ, so validate on your own labelled data before relying on any score.
 
-Authors: Olawale Awe and Victor Ikumawoyi. https://orcid.org/0000-0002-0442-4519
+Authors: Olushina Olawale Awe and Victor Ikumawoyi. https://orcid.org/0000-0002-0442-4519

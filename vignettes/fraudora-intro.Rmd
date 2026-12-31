@@ -1,6 +1,6 @@
 ---
 title: "Getting started with fraudora"
-author: "Olawale Awe and Victor Ikumawoyi"
+author: "Olushina Olawale Awe and Victor Ikumawoyi"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Getting started with fraudora}
